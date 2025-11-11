@@ -9,22 +9,27 @@
   <!-- Content Wrapper -->
   <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center justify-between relative z-10 w-full gap-12">
   
-    <!-- Left Column -->
-    <div class="flex flex-col justify-center lg:w-1/2 gap-4">
-      <h1 class="text-5xl md:text-6xl font-bold leading-snug md:leading-relaxed">
-        <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-          Empowering Your Life
+    <!-- Left Column (Compressed Version) -->
+    <div class="flex flex-col justify-center lg:w-1/2 gap-2">
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight md:leading-snug">
+        <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent block">
+          Empowering Your<br>Future
         </span>
       </h1>
     
-      <p class="text-xl md:text-2xl text-gray-400 leading-relaxed md:leading-loose mt-4">
+      <p class="text-lg md:text-xl text-gray-400 leading-snug md:leading-relaxed mt-2">
         AI-powered solutions for tomorrow's challenges.<br>
-        Connect, learn and grow with intelligent networking.
+        Connect, learn, and grow with intelligent networking.
       </p>
     
-      <button class="get-started-box w-max mt-6" onclick="showSignUpPage()">Get Started</button>
+      <p id="rotating-text" class="text-lg md:text-xl text-gray-400 leading-snug md:leading-relaxed     mt-2 h-12 flex items-center">
+        <span id="sentence"></span>
+      </p>
+    
+      <button class="get-started-box w-max mt-4" onclick="showSignUpPage()">Get Started</button>
     </div>
-  
+    
+      
     <!-- Right Column: Rotating Earth -->
     <div class="flex justify-center lg:w-1/2 items-center">
       <div class="earth-container">

@@ -1,4 +1,6 @@
-// Load HTML components
+// ----------------------
+// Load HTML Components
+// ----------------------
 function loadComponent(id, file) {
     fetch(file)
         .then(response => response.text())
@@ -19,10 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loadComponent('auth-placeholder', 'auth.html');
 
     // Wait a bit for components to load before initializing animations
-    setTimeout(initializeAnimations, 500);
+    setTimeout(initializeAnimations, 700);
 });
 
-// Initialize all animations
+// ----------------------
+// Initialize Animations
+// ----------------------
 function initializeAnimations() {
     // Function to create particles
     const createParticle = (container, particleClass, animationDelay) => {
@@ -33,34 +37,34 @@ function initializeAnimations() {
         container.appendChild(particle);
     };
 
-    // Network Animation for Hero Section - Increased particle count and speed
+    // --- Network Animation for Hero Section ---
     const heroAnimationContainer = document.querySelector('.hero-animation');
     if (heroAnimationContainer) {
         const aiParticlesContainer = heroAnimationContainer.querySelector('.ai-particles');
         if (aiParticlesContainer) {
-            aiParticlesContainer.innerHTML = ''; // Clear existing particles
-            for (let i = 0; i < 60; i++) { // Increased particle count
-                createParticle(aiParticlesContainer, 'particle', Math.random() * 5); // Faster animation delay
+            aiParticlesContainer.innerHTML = '';
+            for (let i = 0; i < 60; i++) {
+                createParticle(aiParticlesContainer, 'particle', Math.random() * 5);
             }
         }
     }
 
-    // Network Animation for How It Works Section - Increased particle count and speed
+    // --- Network Animation for How It Works Section ---
     const howItWorksSection = document.getElementById('how-it-works');
     if (howItWorksSection) {
         const howItWorksAnimationBg = howItWorksSection.querySelector('.how-it-works-animation-bg');
-        if (howItWorksAnimationBg) { // Check if the animation background exists
+        if (howItWorksAnimationBg) {
             const howItWorksParticlesContainer = howItWorksAnimationBg.querySelector('.ai-particles');
             if (howItWorksParticlesContainer) {
-                howItWorksParticlesContainer.innerHTML = ''; // Clear existing particles
-                for (let i = 0; i < 40; i++) { // Increased particle count
-                    createParticle(howItWorksParticlesContainer, 'particle', Math.random() * 5); // Faster animation delay
+                howItWorksParticlesContainer.innerHTML = '';
+                for (let i = 0; i < 40; i++) {
+                    createParticle(howItWorksParticlesContainer, 'particle', Math.random() * 5);
                 }
             }
         }
     }
 
-    // JavaScript for fade-in animation on scroll for sections
+    // --- Fade-In Animation on Scroll ---
     const sectionsToAnimate = document.querySelectorAll('.fade-in-section');
 
     const observerOptions = {
@@ -78,38 +82,45 @@ function initializeAnimations() {
         });
     }, observerOptions);
 
-    sectionsToAnimate.forEach(section => {
-        observer.observe(section);
-    });
+    sectionsToAnimate.forEach(section => observer.observe(section));
 
-    // Function to create the film credits-style text animation
-    function animateHeroText() {
-        const textContainer = document.getElementById('hero-animated-text');
-        if (!textContainer) return;
-        
-        const textContent = "AI-powered solutions for tomorrow's challenges. Connect, learn and grow with intelligent networking.";
-        const sentences = textContent.split('. ');
-        textContainer.innerHTML = '';
+    // --- Rotating Hero Sentences (Updated Section) ---
+    const rotatingTextContainer = document.getElementById("rotating-text");
+    const sentenceElement = document.getElementById("sentence");
 
-        sentences.forEach((sentence, index) => {
-            if (sentence) {
-                const span = document.createElement('span');
-                span.textContent = sentence + (index < sentences.length - 1 ? '.' : '');
-                span.classList.add('animated-text-line', 'text-xl', 'md:text-2xl', 'text-gray-400', 'leading-relaxed');
-                span.style.animationDelay = `${index * 1}s`;
-                textContainer.appendChild(span);
-                // Add a line break after each line except the last
-                if (index < sentences.length - 1) {
-                    textContainer.appendChild(document.createElement('br'));
-                }
-            }
-        });
+    if (rotatingTextContainer && sentenceElement) {
+        const sentences = [
+            "Education tailored to your potential.",
+            "Hands-on experience that defines your career.",
+            "Financial support when ambition demands it.",
+            "Merit-based funding to fuel your growth.",
+            "Career opportunities that truly matter.",
+            "Flexible work for the modern professional.",
+            "Networking events to expand your world.",
+            "Innovation challenges that create impact.",
+            "Skills for tomorrow's high-demand jobs.",
+            "Resources to build your vision, faster.",
+            "The network to accelerate your growth."
+        ];
+
+        let index = 0;
+
+        function showNextSentence() {
+            sentenceElement.classList.remove("fade-in");
+            void sentenceElement.offsetWidth; // restart animation
+            sentenceElement.textContent = sentences[index];
+            sentenceElement.classList.add("fade-in");
+            index = (index + 1) % sentences.length;
+        }
+
+        showNextSentence();
+        setInterval(showNextSentence, 3000);
     }
-
-    animateHeroText();
 }
 
-// JavaScript for mobile menu toggle
+// ----------------------
+// Mobile Menu Toggle
+// ----------------------
 function toggleMobileMenu() {
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenu) {
@@ -117,17 +128,31 @@ function toggleMobileMenu() {
     }
 }
 
-// Functions for showing/hiding login and sign-up pages
+// ----------------------
+// Auth Pages Control
+// ----------------------
 function showSignUpPage() {
     const signupPage = document.getElementById('signup-page');
     const loginPage = document.getElementById('login-page');
     
     if (signupPage && loginPage) {
-        signupPage.classList.remove('hidden');
-        loginPage.classList.add('hidden');
-        setTimeout(() => {
-            signupPage.classList.add('active');
-        }, 10);
+        if (loginPage.classList.contains('active')) {
+            const loginWrapper = loginPage.querySelector('.auth-wrapper');
+            if (loginWrapper) loginWrapper.classList.add('slide-away');
+            
+            setTimeout(() => {
+                loginPage.classList.add('hidden');
+                loginPage.classList.remove('active');
+                if (loginWrapper) loginWrapper.classList.remove('slide-away');
+                signupPage.classList.remove('hidden');
+                setTimeout(() => signupPage.classList.add('active'), 10);
+            }, 400);
+        } else {
+            loginPage.classList.add('hidden'); 
+            loginPage.classList.remove('active');
+            signupPage.classList.remove('hidden');
+            setTimeout(() => signupPage.classList.add('active'), 50);
+        }
     }
 }
 
@@ -136,11 +161,23 @@ function showLoginPage() {
     const signupPage = document.getElementById('signup-page');
     
     if (loginPage && signupPage) {
-        loginPage.classList.remove('hidden');
-        signupPage.classList.add('hidden');
-        setTimeout(() => {
-            loginPage.classList.add('active');
-        }, 10);
+        if (signupPage.classList.contains('active')) {
+            const signupWrapper = signupPage.querySelector('.auth-wrapper');
+            if (signupWrapper) signupWrapper.classList.add('slide-away');
+            
+            setTimeout(() => {
+                signupPage.classList.add('hidden');
+                signupPage.classList.remove('active');
+                if (signupWrapper) signupWrapper.classList.remove('slide-away');
+                loginPage.classList.remove('hidden');
+                setTimeout(() => loginPage.classList.add('active'), 10);
+            }, 400);
+        } else {
+            signupPage.classList.add('hidden'); 
+            signupPage.classList.remove('active');
+            loginPage.classList.remove('hidden');
+            setTimeout(() => loginPage.classList.add('active'), 50);
+        }
     }
 }
 
@@ -148,11 +185,11 @@ function hideAuthPages() {
     const signupPage = document.getElementById('signup-page');
     const loginPage = document.getElementById('login-page');
     
-    if (signupPage) signupPage.classList.remove('active');
-    if (loginPage) loginPage.classList.remove('active');
+    if (signupPage) signupPage.classList.remove('active'); 
+    if (loginPage) loginPage.classList.remove('active'); 
     
     setTimeout(() => {
-        if (signupPage) signupPage.classList.add('hidden');
+        if (signupPage) signupPage.classList.add('hidden'); 
         if (loginPage) loginPage.classList.add('hidden');
-    }, 300);
+    }, 400);
 }

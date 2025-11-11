@@ -1,0 +1,276 @@
+/* 🌟 Professional Login/Sign Up Page Styles */
+.auth-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease,
+    background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.auth-page.hidden {
+  display: none;
+}
+
+.auth-page.active {
+  opacity: 1;
+  visibility: visible;
+  background-color: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* --- Wrapper & Entry Animation --- */
+.auth-wrapper {
+  position: relative;
+  width: 90%;
+  max-width: 1100px;
+  height: 90%;
+  max-height: 600px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.5),
+    0 0 40px rgba(0, 188, 212, 0.3), inset 0 0 10px rgba(0, 188, 212, 0.5);
+  border: 1px solid rgba(0, 188, 212, 0.4);
+  background-color: #000;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.auth-page.active .auth-wrapper {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.auth-wrapper.slide-away {
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+/* --- Split Layout --- */
+.auth-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.auth-split-left,
+.auth-split-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+/* ✅ Visible Gradient Panels */
+.auth-split-forward-slash,
+.auth-split-backward-slash {
+  background: linear-gradient(135deg, #00bcd4, #0096c7);
+  color: white;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Forward Slash / (Sign Up left panel) */
+.auth-split-forward-slash {
+  clip-path: polygon(0% 0%, 85% 0%, 100% 100%, 0% 100%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* Backward Slash \ (Login right panel) */
+.auth-split-backward-slash {
+  clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ✅ Ensures both sides are visible */
+.auth-split-left,
+.auth-split-right {
+  min-width: 50%;
+  height: 100%;
+}
+
+/* --- Text Styles --- */
+.auth-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--color-text-light, #e5e7eb);
+  margin-bottom: 2rem;
+  text-align: left;
+  width: 100%;
+}
+
+.auth-welcome-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.auth-welcome-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Form --- */
+.auth-form-content {
+  width: 100%;
+  max-width: 350px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 2.5rem;
+  border: none;
+  border-bottom: 1px solid var(--color-text-muted, #9ca3af);
+  background-color: transparent;
+  color: var(--color-text-light, #e5e7eb);
+  font-size: 1rem;
+  border-radius: 0;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-teal, #00bcd4);
+  box-shadow: none;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted, #9ca3af);
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.input-group:focus-within .input-icon {
+  color: var(--color-accent-teal, #00bcd4);
+}
+
+/* --- Buttons --- */
+.auth-login-btn,
+.auth-register-btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #00bcd4, #4dd0e1);
+  border: 1px solid #00bcd4;
+  color: #000;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 188, 212, 0.6);
+}
+
+.auth-login-btn:hover,
+.auth-register-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.8);
+}
+
+/* --- Switch Text --- */
+.auth-switch-text {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.auth-switch-link {
+  color: var(--color-accent-teal, #00bcd4);
+  font-weight: 700;
+  transition: color 0.3s ease;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-switch-link:hover {
+  color: #4dd0e1;
+}
+
+/* --- Close Button --- */
+.auth-wrapper > .close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 20;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .auth-wrapper {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .auth-container {
+    flex-direction: column;
+  }
+
+  /* Stack order: form first, welcome second */
+  .auth-container > .auth-split-left {
+    order: 1;
+  }
+  .auth-container > .auth-split-right {
+    order: 2;
+  }
+
+  .auth-split-left,
+  .auth-split-right {
+    padding: 2rem;
+    flex: none;
+  }
+
+  .auth-split-forward-slash,
+  .auth-split-backward-slash {
+    clip-path: none;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    background: linear-gradient(135deg, #00bcd4, #0096c7);
+  }
+
+  .auth-welcome-title {
+    font-size: 2rem;
+  }
+
+  .auth-title {
+    text-align: center;
+  }
+}
